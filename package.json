@@ -1,0 +1,38 @@
+{
+  "name": "lg-webosbrew-ha-scenes",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "description": "LG webOS homebrew app: a side panel of Home Assistant scenes, drawn over the programme.",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.ts",
+    "lint": "npm run build && eslint dist/app.js",
+    "record-fixtures": "node scripts/record-fixtures.ts",
+    "package": "npm run build && ares-package --no-minify -o out dist"
+  },
+  "browserslist": [
+    "chrome 68"
+  ],
+  "dependencies": {
+    "home-assistant-js-websocket": "9.11.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/figtree": "6.0.1",
+    "@fontsource-variable/fraunces": "6.0.3",
+    "@mdi/font": "7.4.47",
+    "@mdi/svg": "7.4.47",
+    "@types/node": "26.6.12",
+    "@webos-tools/cli": "3.2.6",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "eslint-plugin-compat": "7.0.2",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

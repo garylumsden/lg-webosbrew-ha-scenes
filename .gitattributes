@@ -1,0 +1,2 @@
+# The TV runs this script with sh, which fails on Windows line endings.
+*.sh text eol=lf

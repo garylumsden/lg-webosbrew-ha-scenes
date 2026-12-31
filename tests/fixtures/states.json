@@ -1,0 +1,771 @@
+[
+  {
+    "entity_id": "light.kitchen_ceiling_light",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Kitchen Ceiling Light",
+      "icon": "mdi:stove",
+      "supported_features": 44,
+      "supported_color_modes": [
+        "color_temp",
+        "xy"
+      ],
+      "brightness": null,
+      "color_temp_kelvin": null,
+      "min_color_temp_kelvin": 2202,
+      "max_color_temp_kelvin": 4000
+    }
+  },
+  {
+    "entity_id": "input_boolean.office_lights_manual_toggle",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Office Lights Manual Toggle",
+      "icon": "mdi:light-switch"
+    }
+  },
+  {
+    "entity_id": "input_boolean.circadian_office_lighting_enabled",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Circadian Office Lighting Enabled",
+      "icon": "mdi:sun-clock"
+    }
+  },
+  {
+    "entity_id": "person.person_1",
+    "state": "home",
+    "attributes": {
+      "friendly_name": "Person 1",
+      "entity_picture": "/api/image/serve/example/512x512"
+    }
+  },
+  {
+    "entity_id": "person.person_2",
+    "state": "unknown",
+    "attributes": {
+      "friendly_name": "Person 2"
+    }
+  },
+  {
+    "entity_id": "person.person_3",
+    "state": "not_home",
+    "attributes": {
+      "friendly_name": "Person 3",
+      "entity_picture": "/api/image/serve/example/512x512"
+    }
+  },
+  {
+    "entity_id": "scene.hall_lights_daytime",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Hall-Lights-Daytime",
+      "icon": "mdi:lightbulb"
+    }
+  },
+  {
+    "entity_id": "scene.hall_lights_night",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Hall-Lights-Night",
+      "icon": "mdi:lightbulb"
+    }
+  },
+  {
+    "entity_id": "scene.hall_lights_evening_morning",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Hall-Lights-Evening-Morning",
+      "icon": "mdi:lightbulb"
+    }
+  },
+  {
+    "entity_id": "scene.office_lights_mode",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Office-Lights-Mode",
+      "icon": "hass:desk"
+    }
+  },
+  {
+    "entity_id": "scene.spare_room_lights_mode",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Spare-Room-Lights-Mode",
+      "icon": "hass:bed"
+    }
+  },
+  {
+    "entity_id": "scene.kitchen_lights_on",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Kitchen-Lights-On",
+      "icon": "mdi:chef-hat"
+    }
+  },
+  {
+    "entity_id": "scene.kitchen_lights_off",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Kitchen-Lights-Off",
+      "icon": "mdi:chef-hat"
+    }
+  },
+  {
+    "entity_id": "scene.living_room_lights_off",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Living-Room-Lights-Off",
+      "icon": "mdi:sofa-outline"
+    }
+  },
+  {
+    "entity_id": "scene.living_room_lights_std",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Living-Room-Lights-Std",
+      "icon": "mdi:sofa"
+    }
+  },
+  {
+    "entity_id": "scene.movie_mode",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Movie-Mode",
+      "icon": "mdi:movie"
+    }
+  },
+  {
+    "entity_id": "scene.bedside_lamps_off",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Bedside-Lamps-Off",
+      "icon": "mdi:bed-empty"
+    }
+  },
+  {
+    "entity_id": "scene.bedside_lamps_on",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Bedside-Lamps-On",
+      "icon": "mdi:bed-empty"
+    }
+  },
+  {
+    "entity_id": "scene.morning_lamps",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Morning Lamps",
+      "icon": "mdi:sun-angle"
+    }
+  },
+  {
+    "entity_id": "scene.kitchen_lights_on_2",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Kitchen Ceiling Lights On",
+      "icon": "mdi:stove"
+    }
+  },
+  {
+    "entity_id": "scene.kitchen_lights_off_2",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Kitchen Ceiling Lights Off",
+      "icon": "mdi:stove"
+    }
+  },
+  {
+    "entity_id": "scene.office_lights_off",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Office Lights Off",
+      "icon": "mdi:desk-lamp-off"
+    }
+  },
+  {
+    "entity_id": "scene.office_blue",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Office Blue",
+      "icon": "mdi:desktop-classic"
+    }
+  },
+  {
+    "entity_id": "scene.blinds_open",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Blinds Open",
+      "icon": "mdi:blinds-horizontal"
+    }
+  },
+  {
+    "entity_id": "scene.blinds_closed",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Blinds Closed",
+      "icon": "mdi:blinds-horizontal-closed"
+    }
+  },
+  {
+    "entity_id": "scene.blinds_nap_mode",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Blinds Nap Mode",
+      "icon": "mdi:blinds-horizontal-closed"
+    }
+  },
+  {
+    "entity_id": "scene.blinds_tv_friendly",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Blinds TV Friendly",
+      "icon": "mdi:blinds-horizontal"
+    }
+  },
+  {
+    "entity_id": "scene.office_lights_dimmed",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Office Lights Dimmed",
+      "icon": "mdi:lightbulb-on-30"
+    }
+  },
+  {
+    "entity_id": "scene.bedroom_blinds_open",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Bedroom Blinds Open",
+      "icon": "mdi:blinds"
+    }
+  },
+  {
+    "entity_id": "scene.bedroom_blinds_closed",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Bedroom Blinds Closed",
+      "icon": "mdi:blinds"
+    }
+  },
+  {
+    "entity_id": "scene.christmas_tree_lights_on",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Christmas Tree Lights On",
+      "icon": "mdi:pine-tree-variant"
+    }
+  },
+  {
+    "entity_id": "scene.christmas_tree_lights_off",
+    "state": "2026-01-01T00:00:00+00:00",
+    "attributes": {
+      "friendly_name": "Christmas Tree Lights Off",
+      "icon": "mdi:pine-tree-variant-outline"
+    }
+  },
+  {
+    "entity_id": "script.activate_living_room_lights_scene",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Activate Living Room Lights Scene",
+      "icon": "mdi:lightbulb-auto"
+    }
+  },
+  {
+    "entity_id": "script.activate_move_mode",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Activate Move Mode",
+      "icon": "mdi:movie-check"
+    }
+  },
+  {
+    "entity_id": "script.activate_kitchen_lights",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Activate Kitchen Lights",
+      "icon": "mdi:chef-hat"
+    }
+  },
+  {
+    "entity_id": "script.kitchen_lights_off",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Kitchen Lights Off",
+      "icon": "mdi:lightbulb-off-outline"
+    }
+  },
+  {
+    "entity_id": "script.activate_morning_lights",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Activate Morning Lights",
+      "icon": "mdi:lightbulb-night-outline"
+    }
+  },
+  {
+    "entity_id": "script.living_room_lights_off",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Living Room Lights Off",
+      "icon": "mdi:lightbulb-multiple-off-outline"
+    }
+  },
+  {
+    "entity_id": "script.disable_circadian_office_lights",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Disable Circadian Office Lights",
+      "icon": "mdi:sun-clock-outline"
+    }
+  },
+  {
+    "entity_id": "script.enable_circadian_office_lights",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Enable Circadian Office Lights",
+      "icon": "mdi:sun-clock"
+    }
+  },
+  {
+    "entity_id": "script.blinds_nap_mode",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Blinds Nap Mode",
+      "icon": "mdi:blinds-horizontal-closed"
+    }
+  },
+  {
+    "entity_id": "script.blinds_closed",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Blinds Closed",
+      "icon": "mdi:blinds-horizontal-closed"
+    }
+  },
+  {
+    "entity_id": "script.blinds_ope",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Blinds Open",
+      "icon": "mdi:blinds-horizontal"
+    }
+  },
+  {
+    "entity_id": "script.ios_nfc_circadian_enable",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "iOS NFC Circadian Enable"
+    }
+  },
+  {
+    "entity_id": "script.ask_person_1_to_open_the_blinds",
+    "state": "on",
+    "attributes": {
+      "friendly_name": "Ask Person 1 to Open the Blinds"
+    }
+  },
+  {
+    "entity_id": "script.ask_person_3_to_open_the_blinds",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Ask Person 3 to Open the Blinds"
+    }
+  },
+  {
+    "entity_id": "script.ask_person_1_to_open_the_bedroom_blind",
+    "state": "on",
+    "attributes": {
+      "friendly_name": "Ask Person 1 to Open the Bedroom Blind"
+    }
+  },
+  {
+    "entity_id": "script.ask_person_3_to_open_the_bedroom_blind",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Ask Person 3 to Open the Bedroom Blind"
+    }
+  },
+  {
+    "entity_id": "climate.bedroom",
+    "state": "auto",
+    "attributes": {
+      "friendly_name": "BEDROOM",
+      "supported_features": 401,
+      "current_temperature": 16.1,
+      "temperature": 7,
+      "hvac_action": "idle",
+      "min_temp": 5,
+      "max_temp": 32
+    }
+  },
+  {
+    "entity_id": "climate.dining_room",
+    "state": "heat",
+    "attributes": {
+      "friendly_name": "DINING ROOM",
+      "supported_features": 401,
+      "current_temperature": 22.4,
+      "temperature": 22.5,
+      "hvac_action": "idle",
+      "min_temp": 5,
+      "max_temp": 32
+    }
+  },
+  {
+    "entity_id": "climate.lounge",
+    "state": "heat",
+    "attributes": {
+      "friendly_name": "LOUNGE",
+      "supported_features": 401,
+      "current_temperature": 22.6,
+      "temperature": 22.5,
+      "hvac_action": "idle",
+      "min_temp": 5,
+      "max_temp": 32
+    }
+  },
+  {
+    "entity_id": "climate.office",
+    "state": "auto",
+    "attributes": {
+      "friendly_name": "OFFICE",
+      "supported_features": 401,
+      "current_temperature": 16.9,
+      "temperature": 7,
+      "hvac_action": "idle",
+      "min_temp": 5,
+      "max_temp": 32
+    }
+  },
+  {
+    "entity_id": "climate.person_4_heating",
+    "state": "auto",
+    "attributes": {
+      "friendly_name": "Person 4 Heating",
+      "supported_features": 401,
+      "current_temperature": 20.5,
+      "temperature": 7,
+      "hvac_action": "idle",
+      "min_temp": 5,
+      "max_temp": 32
+    }
+  },
+  {
+    "entity_id": "cover.bedroom_window_blind",
+    "state": "closed",
+    "attributes": {
+      "friendly_name": "Bedroom Window Blind",
+      "supported_features": 15,
+      "current_position": 0
+    }
+  },
+  {
+    "entity_id": "light.hall_light",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Hall-Light",
+      "supported_features": 44,
+      "supported_color_modes": [
+        "color_temp"
+      ],
+      "brightness": null,
+      "color_temp_kelvin": null,
+      "min_color_temp_kelvin": 2202,
+      "max_color_temp_kelvin": 6535
+    }
+  },
+  {
+    "entity_id": "light.office_lamp",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Office-Lamp",
+      "supported_features": 44,
+      "supported_color_modes": [
+        "color_temp",
+        "xy"
+      ],
+      "brightness": null,
+      "color_temp_kelvin": null,
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6666
+    }
+  },
+  {
+    "entity_id": "light.office_light",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Office-Light",
+      "supported_features": 44,
+      "supported_color_modes": [
+        "color_temp"
+      ],
+      "brightness": null,
+      "color_temp_kelvin": null,
+      "min_color_temp_kelvin": 2202,
+      "max_color_temp_kelvin": 6535
+    }
+  },
+  {
+    "entity_id": "light.turret_lamp",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Turret-Lamp",
+      "supported_features": 44,
+      "supported_color_modes": [
+        "color_temp"
+      ],
+      "brightness": null,
+      "color_temp_kelvin": null,
+      "min_color_temp_kelvin": 2202,
+      "max_color_temp_kelvin": 6535
+    }
+  },
+  {
+    "entity_id": "light.sideboard_lamp",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Sideboard-Lamp",
+      "supported_features": 44,
+      "supported_color_modes": [
+        "color_temp"
+      ],
+      "brightness": null,
+      "color_temp_kelvin": null,
+      "min_color_temp_kelvin": 2202,
+      "max_color_temp_kelvin": 6535
+    }
+  },
+  {
+    "entity_id": "light.window_hifi_lamp",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Window-HiFi-Lamp",
+      "supported_features": 44,
+      "supported_color_modes": [
+        "color_temp"
+      ],
+      "brightness": null,
+      "color_temp_kelvin": null,
+      "min_color_temp_kelvin": 2202,
+      "max_color_temp_kelvin": 6535
+    }
+  },
+  {
+    "entity_id": "light.corner_lamp",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Corner-Lamp",
+      "supported_features": 44,
+      "supported_color_modes": [
+        "color_temp"
+      ],
+      "brightness": null,
+      "color_temp_kelvin": null,
+      "min_color_temp_kelvin": 2202,
+      "max_color_temp_kelvin": 6535
+    }
+  },
+  {
+    "entity_id": "light.kitchen_lamp",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Kitchen-Lamp",
+      "supported_features": 44,
+      "supported_color_modes": [
+        "brightness"
+      ],
+      "brightness": null
+    }
+  },
+  {
+    "entity_id": "light.kitchen_light_1",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Kitchen Light 1",
+      "supported_features": 44,
+      "supported_color_modes": [
+        "color_temp",
+        "xy"
+      ],
+      "brightness": null,
+      "color_temp_kelvin": null,
+      "min_color_temp_kelvin": 2202,
+      "max_color_temp_kelvin": 4000
+    }
+  },
+  {
+    "entity_id": "light.kitchen_light_2",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Kitchen Light 2",
+      "supported_features": 44,
+      "supported_color_modes": [
+        "color_temp",
+        "xy"
+      ],
+      "brightness": null,
+      "color_temp_kelvin": null,
+      "min_color_temp_kelvin": 2202,
+      "max_color_temp_kelvin": 4000
+    }
+  },
+  {
+    "entity_id": "light.kitchen_light_3",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Kitchen Light 3",
+      "supported_features": 44,
+      "supported_color_modes": [
+        "color_temp",
+        "xy"
+      ],
+      "brightness": null,
+      "color_temp_kelvin": null,
+      "min_color_temp_kelvin": 2202,
+      "max_color_temp_kelvin": 4000
+    }
+  },
+  {
+    "entity_id": "light.kitchen_light_4",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Kitchen Light 4",
+      "supported_features": 44,
+      "supported_color_modes": [
+        "color_temp",
+        "xy"
+      ],
+      "brightness": null,
+      "color_temp_kelvin": null,
+      "min_color_temp_kelvin": 2202,
+      "max_color_temp_kelvin": 4000
+    }
+  },
+  {
+    "entity_id": "light.person_3_bedside_lamp",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Person 3-Bedside-Lamp",
+      "supported_features": 44,
+      "supported_color_modes": [
+        "brightness"
+      ],
+      "brightness": null
+    }
+  },
+  {
+    "entity_id": "light.light_bar_left",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Light Bar Left",
+      "supported_features": 44,
+      "supported_color_modes": [
+        "color_temp",
+        "xy"
+      ],
+      "brightness": null,
+      "color_temp_kelvin": null,
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535
+    }
+  },
+  {
+    "entity_id": "light.light_bar_right",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Light Bar Right",
+      "supported_features": 44,
+      "supported_color_modes": [
+        "color_temp",
+        "xy"
+      ],
+      "brightness": null,
+      "color_temp_kelvin": null,
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535
+    }
+  },
+  {
+    "entity_id": "light.bedside_lamp_g",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Bedside-Lamp-G",
+      "supported_features": 44,
+      "supported_color_modes": [
+        "brightness"
+      ],
+      "brightness": null
+    }
+  },
+  {
+    "entity_id": "cover.living_room_west_window_blind",
+    "state": "closed",
+    "attributes": {
+      "friendly_name": "Living Room West Window Blind",
+      "supported_features": 240,
+      "current_tilt_position": 84,
+      "open_tilt_position": 50,
+      "closed_tilt_positions": [
+        0,
+        100
+      ]
+    }
+  },
+  {
+    "entity_id": "cover.living_room_north_window_blind",
+    "state": "closed",
+    "attributes": {
+      "friendly_name": "Living Room North Window Blind",
+      "supported_features": 240,
+      "current_tilt_position": 0,
+      "open_tilt_position": 50,
+      "closed_tilt_positions": [
+        0,
+        100
+      ]
+    }
+  },
+  {
+    "entity_id": "cover.living_room_nw_window_blind",
+    "state": "closed",
+    "attributes": {
+      "friendly_name": "Living Room NW Window Blind",
+      "supported_features": 240,
+      "current_tilt_position": 4,
+      "open_tilt_position": 50,
+      "closed_tilt_positions": [
+        0,
+        100
+      ]
+    }
+  },
+  {
+    "entity_id": "cover.kitchen_north_window_blind",
+    "state": "open",
+    "attributes": {
+      "friendly_name": "Kitchen North Window Blind",
+      "supported_features": 240,
+      "current_tilt_position": 47,
+      "open_tilt_position": 50,
+      "closed_tilt_positions": [
+        0,
+        100
+      ]
+    }
+  },
+  {
+    "entity_id": "cover.kitchen_east_window_blind",
+    "state": "open",
+    "attributes": {
+      "friendly_name": "Kitchen East Window Blind",
+      "supported_features": 240,
+      "current_tilt_position": 43,
+      "open_tilt_position": 50,
+      "closed_tilt_positions": [
+        0,
+        100
+      ]
+    }
+  }
+]

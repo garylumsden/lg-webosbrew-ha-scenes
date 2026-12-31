@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 130">
+  <!-- Launcher icon: a home with a lit lamp inside. Rendered to app/assets/icon-80.png and icon-130.png. -->
+  <defs>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+  <rect width="130" height="130" fill="#000000"/>
+  <path d="M65 19 L113 60 L101 60 L101 109 L29 109 L29 60 L17 60 Z"
+        fill="#18bcf2" stroke="#18bcf2" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="65" cy="66" r="24" fill="#fff1c9" filter="url(#glow)"/>
+  <path d="M65 44 a19 19 0 0 1 11 34.5 v5.5 h-22 v-5.5 a19 19 0 0 1 11 -34.5 Z" fill="#ffb65c"/>
+  <rect x="55.5" y="88" width="19" height="9" rx="4.5" fill="#0b3a4c"/>
+</svg>

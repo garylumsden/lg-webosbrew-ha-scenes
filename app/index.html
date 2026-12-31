@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <title>Scenes overlay</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <!--
+    Each "moves-" class switches one movement on. Remove a class and that change happens at once:
+    moves-tabs (tab marker and page slide), moves-band (light across a pressed scene), moves-levels (fills and
+    bars glide), moves-control (the control grows and shrinks), moves-glow (an icon glows on switch-on).
+  -->
+  <body class="moves-tabs moves-band moves-levels moves-control moves-glow">
+    <div class="head">
+      <header class="top">
+        <div class="clock">
+          <span id="clock-time" class="clock-time"></span>
+        </div>
+        <ul id="people" class="people"></ul>
+      </header>
+      <nav id="tabs" class="tabs" data-tab="scenes">
+        <span class="tabs-marker"></span>
+        <button id="tab-scenes" class="tab" type="button" data-tab="scenes">
+          <span class="icon">&#xF0674;</span>Scenes
+        </button>
+        <button id="tab-devices" class="tab" type="button" data-tab="devices">
+          <span class="icon">&#xF1253;</span>Devices
+        </button>
+      </nav>
+    </div>
+    <p id="banner" class="banner" hidden></p>
+    <main id="pages" class="pages" data-tab="scenes">
+      <section id="scenes-page" class="page"></section>
+      <section id="devices-page" class="page"></section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

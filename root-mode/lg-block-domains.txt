@@ -1,0 +1,45 @@
+# LG webOS home-screen recommendation / ad / ACR domains to block in Technitium.
+# UK-aware, store-safe. Add these as BLOCKED (not whole zones).
+# Do NOT block: nsu.lge.com (store), lgappstv.com parent, lgtvcommon.com parent,
+#   netflixvoice.lgtvcommon.com, ngfts* / any streaming-app CDN.
+
+# --- Home-screen recommendation / content rows (LG CDP feed) ---
+recommend.lgtvcommon.com
+homeprv.lgtvcommon.com
+nudge.lgtvcommon.com
+eic.nudge.lgtvcommon.com
+wiseconfig.lgtvcommon.com
+eic.wiseconfig.lgtvcommon.com
+cdpbeacon.lgtvcommon.com
+cdpbeacon2.lgtvcommon.com
+cdplauncher.lgtvcommon.com
+cdpsvc.lgtvcommon.com
+lgchhomeapp.lgtvcommon.com
+rdl.lgtvcommon.com
+ads.lgtvcommon.com
+
+# --- LG IoT nudge / recommendation ---
+eic.lgtviot.com
+eic.api.lgtviot.com
+api.lgtviot.com
+sports.lgtviot.com
+
+# --- LG ad servers (home promo tiles + regional) ---
+ad.lgappstv.com
+lgsmartad.com
+info.lgsmartad.com
+gb.lgsmartad.com
+gb.ad.lgsmartad.com
+us.lgsmartad.com
+gb-ad-lgsmartad-com.aws-prd.net
+us-ad-lgsmartad-com.aws-prd.net
+gb.lgrecommends.lgappstv.com
+gb.ibs.lgappstv.com
+gb.emp.lgsmartplatform.com
+
+# --- ACR / viewing telemetry ---
+alphonso.tv
+gb.rdx2.lgtvsdp.com
+us.rdx2.lgtvsdp.com
+gb.rdx2.nextlgsdp.com
+us.rdx2.nextlgsdp.com

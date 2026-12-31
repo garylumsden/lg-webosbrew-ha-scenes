@@ -1,0 +1,974 @@
+/*
+  The TV's app engine is Chromium 68. These styles avoid what it lacks:
+  gap on flex layouts, aspect-ratio, clamp(), min(), max(), :focus-visible, inset and backdrop-filter.
+  Sizes are in pixels for the TV's 1920 x 1080 screen, read from about three metres.
+
+  The app is a panel on the right of the screen, over whatever the TV is showing.
+  The panel's left edge fades out, so it has no hard line across the picture.
+*/
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("assets/fonts/fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("assets/fonts/figtree.woff2") format("woff2");
+  font-weight: 300 900;
+}
+
+/* Home Assistant's icon set. The app draws an icon as one character of this font. */
+@font-face {
+  font-family: "Material Design Icons";
+  src: url("assets/fonts/materialdesignicons.woff2") format("woff2");
+}
+
+:root {
+  --black: #000000; /* True black: an OLED pixel that is off. */
+  --lamp-white: #f1ece4;
+  --unlit: #8d877e;
+  --home-light: 255, 182, 92;
+}
+
+/* One lamp colour for each room, as red, green, blue so that it can be used at any strength. */
+.accent-0 { --accent: 255, 182, 92; }
+.accent-1 { --accent: 255, 157, 138; }
+.accent-2 { --accent: 184, 166, 255; }
+.accent-3 { --accent: 124, 200, 245; }
+.accent-4 { --accent: 127, 220, 180; }
+.accent-5 { --accent: 217, 213, 107; }
+
+/*
+  The page itself is see-through. It is given a see-through picture, not just "transparent":
+  when html has no background of its own, CSS spreads the body's background over the whole screen,
+  which would darken the programme everywhere and not only under the panel.
+*/
+html {
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0));
+}
+
+/* The panel is a column: the header, the tab row, then the open tab's page, which scrolls by itself. */
+body {
+  display: flex;
+  flex-direction: column;
+  height: 1080px;
+  overflow: hidden;
+  margin: 0 0 0 1160px;
+  padding: 0 72px 0 100px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.9) 100px, rgba(0, 0, 0, 0.95));
+  color: var(--lamp-white);
+  font-family: "Figtree", sans-serif;
+  font-size: 28px;
+  -webkit-font-smoothing: antialiased;
+  animation: panel-in 0.24s ease-out;
+}
+
+/* The panel arrives from the right edge when it opens. */
+@keyframes panel-in {
+  from { opacity: 0; transform: translateX(60px); }
+  to { opacity: 1; transform: none; }
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+  Head: the header and the tab row. It is true black, and the open page scrolls under its lower edge.
+  Its left edge fades over 24 pixels, like the panel's own edge.
+*/
+
+.head {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  margin: 0 -72px 0 -24px;
+  padding: 42px 72px 14px 24px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0), var(--black) 24px);
+}
+
+/* A short fade under the head, so tiles do not vanish at a hard line. */
+.head::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 24px;
+  height: 26px;
+  background: linear-gradient(var(--black), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+
+/* Header: the time and who is home, in one compact row. */
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.clock {
+  display: flex;
+  align-items: baseline;
+}
+
+.clock-time {
+  font-family: "Fraunces", serif;
+  font-size: 56px;
+  font-weight: 300;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.people {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.person {
+  display: grid;
+  grid-template-columns: 52px auto;
+  grid-column-gap: 14px;
+  align-items: center;
+  margin-left: 30px;
+  color: var(--unlit);
+}
+
+.person-face {
+  grid-row: 1 / 3;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #26231f;
+  font-family: "Fraunces", serif;
+  font-size: 26px;
+  line-height: 52px;
+  text-align: center;
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+
+.person-name {
+  align-self: end;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.person-status {
+  align-self: start;
+  font-size: 21px;
+  line-height: 1.25;
+}
+
+/* A person at home is lit, in the same way as the tile under the highlight. */
+.person.is-home .person-face {
+  opacity: 1;
+  filter: none;
+  box-shadow:
+    0 0 0 3px var(--black),
+    0 0 0 5px rgb(var(--home-light)),
+    0 0 24px 4px rgba(var(--home-light), 0.45);
+}
+
+.person.is-home .person-name {
+  color: var(--lamp-white);
+}
+
+.person.is-home .person-status {
+  color: rgb(var(--home-light));
+}
+
+/* Tab row: Scenes and Devices. A light marker sits under the open tab. */
+
+.tabs {
+  position: relative;
+  display: flex;
+  margin-top: 22px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(241, 236, 228, 0.08);
+}
+
+.tabs-marker {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc(50% - 5px);
+  border-radius: 999px;
+  background: var(--lamp-white);
+}
+
+.tabs[data-tab="devices"] .tabs-marker {
+  transform: translateX(100%);
+}
+
+/* Movement: the marker slides to the open tab. */
+.moves-tabs .tabs-marker {
+  transition: transform 0.24s ease-out;
+}
+
+.tab {
+  position: relative;
+  flex: 1;
+  margin: 0;
+  padding: 11px 0;
+  border: 0;
+  border-radius: 999px;
+  outline: none;
+  background: none;
+  color: var(--unlit);
+  font: inherit;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.tab .icon {
+  margin-right: 8px;
+  color: inherit;
+  font-size: 24px;
+  vertical-align: -3px;
+}
+
+.tabs[data-tab="scenes"] #tab-scenes,
+.tabs[data-tab="devices"] #tab-devices {
+  color: var(--black);
+}
+
+/* The highlight on the tab row: a lit ring around the open tab. */
+.tab:focus {
+  box-shadow:
+    0 0 0 3px rgb(var(--home-light)),
+    0 0 36px 2px rgba(var(--home-light), 0.55);
+}
+
+/*
+  Pages: one for each tab, in the same place. Each page scrolls by itself, so each tab keeps its place.
+  The box around them reaches the panel's outer edges, so that a tile's glow is not cut at the text column.
+*/
+
+.pages {
+  position: relative;
+  flex: 1;
+  margin: 0 -72px 0 -100px;
+  overflow: hidden;
+}
+
+.page {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 24px 72px 120px 100px;
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+}
+
+/*
+  The page of the tab that is not open is hidden, a short way to its own side: Scenes to the left, Devices to
+  the right. It stays inside the panel, so it never shows over the programme at the panel's fading edge.
+*/
+#scenes-page {
+  transform: translateX(-60px);
+}
+
+#devices-page {
+  transform: translateX(60px);
+}
+
+.pages[data-tab="scenes"] #scenes-page,
+.pages[data-tab="devices"] #devices-page {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/*
+  Movement: on a tab change, one page slides out and fades while the other slides in.
+  A page that leaves stays drawn until it has faded. A page that arrives is drawn at once.
+*/
+.moves-tabs .page {
+  transition: transform 0.24s ease-out, opacity 0.24s ease-out, visibility 0s linear 0.24s;
+}
+
+.moves-tabs .pages[data-tab="scenes"] #scenes-page,
+.moves-tabs .pages[data-tab="devices"] #devices-page {
+  transition-delay: 0s;
+}
+
+/* Each page has one section for each room. The room name sits above its tiles or rows. */
+
+/* Shown in place of the rooms when Home Assistant has nothing to list. */
+.board-empty-title {
+  margin: 0;
+  font-family: "Fraunces", serif;
+  font-size: 34px;
+  font-weight: 400;
+  font-variation-settings: "opsz" 72, "SOFT" 100;
+  line-height: 1.15;
+}
+
+.board-empty-hint {
+  margin: 18px 0 0;
+  color: var(--unlit);
+  font-size: 25px;
+  line-height: 1.4;
+}
+
+.room {
+  margin-bottom: 34px;
+}
+
+.room-name {
+  margin: 0;
+  padding: 0 0 14px;
+  color: rgb(var(--accent));
+  font-family: "Fraunces", serif;
+  font-size: 34px;
+  font-weight: 400;
+  font-variation-settings: "opsz" 72, "SOFT" 100;
+  line-height: 1.15;
+  opacity: 0.58;
+  transition: opacity 0.2s;
+}
+
+.room:focus-within .room-name {
+  opacity: 1;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 16px;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 92px;
+  margin: 0;
+  padding: 0 16px 0 18px;
+  border: 0;
+  border-radius: 20px;
+  outline: none;
+  background: rgba(var(--accent), 0.1);
+  color: var(--lamp-white);
+  font: inherit;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.16;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.16s ease-out;
+}
+
+/* The glow is its own layer, so the highlight only fades a layer in and never repaints a large shadow. */
+.tile::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 20px;
+  box-shadow:
+    0 0 54px 4px rgba(var(--accent), 0.5),
+    0 0 150px 20px rgba(var(--accent), 0.2);
+  opacity: 0;
+  transition: opacity 0.16s ease-out;
+}
+
+/* The scene's Home Assistant icon, in the room's colour. */
+.icon {
+  position: relative;
+  flex: none;
+  margin-right: 14px;
+  color: rgb(var(--accent));
+  font-family: "Material Design Icons";
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.tile-name {
+  position: relative;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.tile-note {
+  display: none;
+  position: relative;
+}
+
+/* The highlight: the tile looks like a lamp that is switched on. */
+.tile:focus {
+  z-index: 1;
+  background: rgb(var(--accent));
+  color: var(--black);
+  transform: scale(1.05);
+}
+
+.tile:focus::before {
+  opacity: 1;
+}
+
+.tile:focus .icon {
+  color: var(--black);
+}
+
+/*
+  A press that Home Assistant accepted: a band of light crosses the tile once, then a tick shows.
+  The band moves inside a layer that clips it to the tile's rounded shape.
+*/
+.tile-shine {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.tile-band {
+  display: block;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.8) 50%, rgba(255, 255, 255, 0));
+  opacity: 0;
+}
+
+.moves-band .tile.is-activated .tile-band {
+  animation: band 0.45s ease-out;
+}
+
+.moves-band .tile.is-activated::after {
+  animation: tick-in 0.2s ease-out 0.35s both;
+}
+
+@keyframes band {
+  from { opacity: 1; transform: translateX(-110%); }
+  to { opacity: 1; transform: translateX(240%); }
+}
+
+@keyframes tick-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.tile.is-activated::after {
+  content: "";
+  position: absolute;
+  top: 29px;
+  right: 22px;
+  width: 12px;
+  height: 24px;
+  border: solid var(--black);
+  border-width: 0 5px 5px 0;
+  transform: rotate(45deg);
+}
+
+.tile.is-activated .tile-name {
+  padding-right: 44px;
+}
+
+/* A press that failed: the tile says so in place of its name. */
+.tile.is-failed,
+.tile.is-failed:focus {
+  background: #4a1712;
+  color: #ffc9bf;
+}
+
+.tile.is-failed::before {
+  opacity: 0;
+}
+
+.tile.is-failed .icon {
+  color: #ffc9bf;
+}
+
+.tile.is-failed .tile-name {
+  display: none;
+}
+
+.tile.is-failed .tile-note {
+  display: block;
+}
+
+/*
+  Device rows: one full-width row for each light, blind, thermostat, script and helper toggle.
+  A device that is on fills its row from the left: as far as a light's brightness or a blind's opening.
+*/
+
+.rows {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-gap: 12px;
+}
+
+.device {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 84px;
+  margin: 0;
+  padding: 0 24px 0 16px;
+  border: 0;
+  border-radius: 22px;
+  outline: none;
+  background: rgba(241, 236, 228, 0.07);
+  color: #cfc8bd;
+  font: inherit;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.12;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.16s ease-out;
+}
+
+/* The colour of a row's fill: a warm or cool lamp, daylight through a blind, or heat. */
+.tint-warm { --glow: 255, 182, 92; }
+.tint-cool { --glow: 196, 220, 255; }
+.tint-sky { --glow: 124, 200, 245; }
+.tint-heat { --glow: 255, 157, 138; }
+
+/* This layer clips the fill to the row's rounded shape. The script sets how far the fill reaches. */
+.level {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  border-radius: 22px;
+}
+
+.level-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(var(--glow), 0.16), rgba(var(--glow), 0.42));
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* Movement: a row's fill, and the bars of the control, glide to a new value. */
+.moves-levels .level-fill,
+.moves-levels .track-fill,
+.moves-levels .knob-rail {
+  transition: transform 0.2s ease-out;
+}
+
+.device .icon {
+  width: 56px;
+  height: 56px;
+  margin-right: 18px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--unlit);
+  line-height: 56px;
+  text-align: center;
+}
+
+/* Movement: the icon of a device that was just switched on glows once. The script sets "just-on". */
+.device .icon::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 26px 8px rgba(var(--glow), 0.85);
+  opacity: 0;
+}
+
+.moves-glow .device.just-on .icon::after {
+  animation: icon-glow 0.7s ease-out;
+}
+
+@keyframes icon-glow {
+  0% { opacity: 0; }
+  25% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.device-name {
+  position: relative;
+  display: -webkit-box;
+  flex: 1;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.device-state {
+  position: relative;
+  flex: none;
+  margin-left: 16px;
+  color: var(--unlit);
+  font-weight: 500;
+}
+
+.device.is-on {
+  color: var(--lamp-white);
+}
+
+.device.is-on .icon,
+.device.is-on .device-state {
+  color: rgb(var(--glow));
+}
+
+.device.is-unavailable .icon,
+.device.is-unavailable .device-name,
+.device.is-unavailable .device-state {
+  opacity: 0.45;
+}
+
+/* The highlight on a row is a ring in the room's colour, so the row's fill stays readable. */
+.device::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 22px;
+  box-shadow:
+    0 0 0 3px rgb(var(--accent)),
+    0 0 40px rgba(var(--accent), 0.5);
+  opacity: 0;
+  transition: opacity 0.16s ease-out;
+}
+
+.device:focus {
+  z-index: 1;
+  background: rgba(241, 236, 228, 0.12);
+  transform: scale(1.03);
+}
+
+.device:focus::before {
+  opacity: 1;
+}
+
+/* A script that Home Assistant started: a tick takes the place of "Run" for a moment. */
+.device.is-activated .device-state {
+  visibility: hidden;
+}
+
+.device.is-activated::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  right: 40px;
+  width: 12px;
+  height: 24px;
+  border: solid var(--lamp-white);
+  border-width: 0 5px 5px 0;
+  transform: rotate(45deg);
+}
+
+/* A short message on a row, in place of its name and state. */
+.device .tile-note {
+  flex: 1;
+  color: var(--lamp-white);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.22;
+}
+
+.device.is-noted .device-name,
+.device.is-noted .device-state,
+.device.is-failed .device-name,
+.device.is-failed .device-state {
+  display: none;
+}
+
+.device.is-noted .tile-note,
+.device.is-failed .tile-note {
+  display: block;
+}
+
+/* A press that failed: the row says so. */
+.device.is-failed,
+.device.is-failed:focus {
+  background: #4a1712;
+}
+
+.device.is-failed .level {
+  display: none;
+}
+
+.device.is-failed .icon,
+.device.is-failed .tile-note {
+  color: #ffc9bf;
+}
+
+/*
+  The control: it opens when OK is held on a device, over that device's row and the rows beneath.
+  The script places it on its row. Left and right change the first bar. Up and down change a light's warmth.
+*/
+
+.control {
+  position: absolute;
+  z-index: 3;
+  box-sizing: border-box;
+  padding: 20px 26px 24px;
+  border-radius: 26px;
+  background: #211f1c;
+  box-shadow:
+    0 0 0 3px rgb(var(--accent)),
+    0 0 56px rgba(var(--accent), 0.45);
+  color: var(--lamp-white);
+}
+
+/*
+  Movement: the control grows downwards from its row, and shrinks back into it.
+  Its content fades in a little later, and fades out first, so the text is not seen while it is squashed.
+*/
+.moves-control .control {
+  transform-origin: center top;
+  animation: control-in 0.2s ease-out;
+}
+
+.moves-control .control > * {
+  animation: control-content-in 0.2s ease-out;
+}
+
+.moves-control .control.is-closing {
+  animation: control-out 0.16s ease-in forwards;
+}
+
+.moves-control .control.is-closing > * {
+  animation: control-content-out 0.07s linear forwards;
+}
+
+@keyframes control-in {
+  from { transform: scaleY(0.38); }
+  to { transform: none; }
+}
+
+@keyframes control-content-in {
+  0% { opacity: 0; }
+  45% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes control-content-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes control-out {
+  0% { opacity: 1; transform: none; }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: scaleY(0.38); }
+}
+
+/* A device that is off or idle has no colour of its own, so its control is lamp white. */
+.control.tint-none { --glow: 241, 236, 228; }
+
+.control-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.control-name {
+  overflow: hidden;
+  font-size: 28px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.control-icon {
+  margin-right: 12px;
+  color: rgb(var(--glow));
+  vertical-align: -5px;
+}
+
+.control-value {
+  flex: none;
+  margin-left: 16px;
+  color: rgb(var(--glow));
+  font-family: "Fraunces", serif;
+  font-size: 54px;
+  font-weight: 400;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+/* A bar: the arrow that lowers the value, the track, the arrow that raises it. */
+.bar {
+  display: flex;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.bar .icon {
+  width: 40px;
+  margin: 0;
+  color: var(--unlit);
+}
+
+.bar .icon:last-child {
+  text-align: right;
+}
+
+.track {
+  position: relative;
+  flex: 1;
+  height: 26px;
+  margin: 0 6px;
+  overflow: hidden;
+  border-radius: 13px;
+  background: rgba(241, 236, 228, 0.12);
+}
+
+.track-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 13px;
+  background: linear-gradient(to right, rgba(var(--glow), 0.5), rgb(var(--glow)));
+}
+
+/* A thin track with a knob: a light's warmth, and the tilt of a blind. */
+.track.has-knob {
+  height: 14px;
+  overflow: visible;
+  border-radius: 7px;
+}
+
+.track.is-warmth {
+  background: linear-gradient(to right, rgb(255, 166, 77), rgb(255, 226, 190), rgb(196, 220, 255));
+}
+
+/* The rail is as wide as the track. The script slides it, and the knob sits at its left end. */
+.knob-rail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.knob {
+  position: absolute;
+  top: -9px;
+  left: -16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--lamp-white);
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.55);
+}
+
+/* Where a tilting blind is fully open. */
+.track-mark {
+  position: absolute;
+  top: -7px;
+  width: 4px;
+  height: 28px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: rgb(var(--accent));
+}
+
+.bar-label {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  color: var(--unlit);
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.bar-label + .bar {
+  margin-top: 8px;
+}
+
+/* Labels under a track: they start and end where the track does, between the two arrows. */
+.bar-label.is-under-track {
+  margin: 12px 46px 0;
+}
+
+.bar-label-mark {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+/* While the connection is down the tiles and rows do nothing, so they look unlit. */
+.pages.is-offline .tile,
+.pages.is-offline .device {
+  opacity: 0.32;
+}
+
+.pages.is-offline .tile::before,
+.pages.is-offline .device::before {
+  opacity: 0;
+}
+
+.banner {
+  position: fixed;
+  right: 72px;
+  bottom: 56px;
+  z-index: 3;
+  max-width: 560px;
+  margin: 0;
+  padding: 20px 40px 20px 34px;
+  border-radius: 40px;
+  background: #26231f;
+  box-shadow: 0 0 50px 30px var(--black);
+  font-size: 24px;
+}
+
+.banner[hidden] {
+  display: none;
+}
+
+.banner::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 20px;
+  border-radius: 50%;
+  background: rgb(var(--home-light));
+  animation: waiting 1.4s ease-in-out infinite alternate;
+}
+
+/* A banner for a fault that the app cannot recover from: its dot is steady, and red. */
+.banner.is-stopped::before {
+  background: #ff8a7a;
+  animation: none;
+}
+
+@keyframes waiting {
+  from { opacity: 1; }
+  to { opacity: 0.2; }
+}

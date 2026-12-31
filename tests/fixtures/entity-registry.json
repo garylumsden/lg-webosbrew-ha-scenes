@@ -1,0 +1,578 @@
+[
+  {
+    "entity_id": "light.hall_light",
+    "area_id": null,
+    "device_id": "6d33d5d927643898b6543c4477a731ce",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.hall_lights_daytime",
+    "area_id": "hall",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.hall_lights_night",
+    "area_id": "hall",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.hall_lights_evening_morning",
+    "area_id": "hall",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "light.office_lamp",
+    "area_id": null,
+    "device_id": "61b6b5e45d040a90966095a600a48a33",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "light.office_light",
+    "area_id": null,
+    "device_id": "87ecb682e739ddf5623c0e05fdaab807",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.office_lights_mode",
+    "area_id": "office",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.spare_room_lights_mode",
+    "area_id": "office",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "light.turret_lamp",
+    "area_id": null,
+    "device_id": "feb6ece0d5c45d89ad9c597b46d4450c",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "light.sideboard_lamp",
+    "area_id": null,
+    "device_id": "beda946dd80fcb213b708a9bbd324329",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "light.window_hifi_lamp",
+    "area_id": null,
+    "device_id": "0daf1bd9c470903451883088db884c89",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "light.corner_lamp",
+    "area_id": null,
+    "device_id": "e51b0597d9054464862342c112bd1fcf",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "light.kitchen_lamp",
+    "area_id": null,
+    "device_id": "50e39a2f36311fc4a4ddbc3f035aae8e",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.kitchen_lights_on",
+    "area_id": "kitchen",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.kitchen_lights_off",
+    "area_id": "kitchen",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.living_room_lights_off",
+    "area_id": "living_room",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.living_room_lights_std",
+    "area_id": "living_room",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.movie_mode",
+    "area_id": "living_room",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.bedside_lamps_off",
+    "area_id": "bedroom",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.bedside_lamps_on",
+    "area_id": "bedroom",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.morning_lamps",
+    "area_id": null,
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "script.activate_living_room_lights_scene",
+    "area_id": null,
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "script.activate_move_mode",
+    "area_id": null,
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "script.activate_kitchen_lights",
+    "area_id": null,
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "script.kitchen_lights_off",
+    "area_id": null,
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "script.activate_morning_lights",
+    "area_id": null,
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "script.living_room_lights_off",
+    "area_id": null,
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "light.kitchen_light_1",
+    "area_id": null,
+    "device_id": "cbdbd089790036b21bab92db580695aa",
+    "hidden_by": "user",
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "light.kitchen_light_2",
+    "area_id": null,
+    "device_id": "fe5a5ed6ae00be9003f7b25877ae0e4a",
+    "hidden_by": "user",
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "light.kitchen_light_3",
+    "area_id": null,
+    "device_id": "34354d36c1d16a6541eb4dffd5298f7d",
+    "hidden_by": "user",
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "light.kitchen_light_4",
+    "area_id": null,
+    "device_id": "699ce45b8d87984480498dc00bd32fc4",
+    "hidden_by": "user",
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.kitchen_lights_on_2",
+    "area_id": "kitchen",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.kitchen_lights_off_2",
+    "area_id": "kitchen",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "light.kitchen_ceiling_light",
+    "area_id": "kitchen",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "light.person_3_bedside_lamp",
+    "area_id": null,
+    "device_id": "07491daac8c5cd5c2e01e310713a923a",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "light.light_bar_left",
+    "area_id": null,
+    "device_id": "e706198b6fbd0395a26b028bde5c17ac",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "light.light_bar_right",
+    "area_id": null,
+    "device_id": "8a217d1912fbae93a36d912a3d490e6f",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.office_lights_off",
+    "area_id": "office",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "script.disable_circadian_office_lights",
+    "area_id": "office",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "script.enable_circadian_office_lights",
+    "area_id": "office",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.office_blue",
+    "area_id": "office",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.blinds_open",
+    "area_id": "living_room",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.blinds_closed",
+    "area_id": "living_room",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.blinds_nap_mode",
+    "area_id": "living_room",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "script.blinds_nap_mode",
+    "area_id": "living_room",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "script.blinds_closed",
+    "area_id": "living_room",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "script.blinds_ope",
+    "area_id": "living_room",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "cover.living_room_north_window_blind",
+    "area_id": null,
+    "device_id": "d421db3e96b93d1761cd137a12371db7",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "cover.living_room_west_window_blind",
+    "area_id": null,
+    "device_id": "3836f1395486bcdd4a225db4cba469b4",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "cover.living_room_nw_window_blind",
+    "area_id": null,
+    "device_id": "b0cce5a2d1d10a7d20b3eda19d6ee4e0",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.blinds_tv_friendly",
+    "area_id": "living_room",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "input_boolean.office_lights_manual_toggle",
+    "area_id": "office",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.office_lights_dimmed",
+    "area_id": "office",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "input_boolean.circadian_office_lighting_enabled",
+    "area_id": "office",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "script.ios_nfc_circadian_enable",
+    "area_id": null,
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "script.ask_person_1_to_open_the_blinds",
+    "area_id": null,
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "script.ask_person_3_to_open_the_blinds",
+    "area_id": null,
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "cover.kitchen_north_window_blind",
+    "area_id": null,
+    "device_id": "13c37085e8a4b9e798d92cb126dbd814",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "cover.kitchen_east_window_blind",
+    "area_id": null,
+    "device_id": "996438045d6b4a647ea217f737718ec8",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "cover.bedroom_window_blind",
+    "area_id": null,
+    "device_id": "4998c303dd573f5d9b85a822d302db05",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.bedroom_blinds_open",
+    "area_id": "bedroom",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.bedroom_blinds_closed",
+    "area_id": "bedroom",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "script.ask_person_1_to_open_the_bedroom_blind",
+    "area_id": null,
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "script.ask_person_3_to_open_the_bedroom_blind",
+    "area_id": null,
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.christmas_tree_lights_on",
+    "area_id": "living_room",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "scene.christmas_tree_lights_off",
+    "area_id": "living_room",
+    "device_id": null,
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "light.bedside_lamp_g",
+    "area_id": null,
+    "device_id": "385bfd092e6874ca92c40b1d860852ae",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "climate.bedroom",
+    "area_id": null,
+    "device_id": "c4f6ccf54fcbdc53f432974e430dfb66",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "climate.dining_room",
+    "area_id": null,
+    "device_id": "2f514044ed50588e8474f55fbf423929",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "climate.lounge",
+    "area_id": null,
+    "device_id": "f4ab6a7707b606ca8bdde81758613694",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "climate.office",
+    "area_id": null,
+    "device_id": "c44d53003ab033b4ff841bf0c4aac12e",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  },
+  {
+    "entity_id": "climate.person_4_heating",
+    "area_id": null,
+    "device_id": "9f97cb63ebb742fea1cdf70b3d46e051",
+    "hidden_by": null,
+    "disabled_by": null,
+    "entity_category": null
+  }
+]

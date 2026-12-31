@@ -1,0 +1,110 @@
+[
+  {
+    "id": "6d33d5d927643898b6543c4477a731ce",
+    "area_id": "hall"
+  },
+  {
+    "id": "61b6b5e45d040a90966095a600a48a33",
+    "area_id": "office"
+  },
+  {
+    "id": "87ecb682e739ddf5623c0e05fdaab807",
+    "area_id": "office"
+  },
+  {
+    "id": "feb6ece0d5c45d89ad9c597b46d4450c",
+    "area_id": "living_room"
+  },
+  {
+    "id": "beda946dd80fcb213b708a9bbd324329",
+    "area_id": "living_room"
+  },
+  {
+    "id": "0daf1bd9c470903451883088db884c89",
+    "area_id": "living_room"
+  },
+  {
+    "id": "e51b0597d9054464862342c112bd1fcf",
+    "area_id": "living_room"
+  },
+  {
+    "id": "50e39a2f36311fc4a4ddbc3f035aae8e",
+    "area_id": "kitchen"
+  },
+  {
+    "id": "cbdbd089790036b21bab92db580695aa",
+    "area_id": "kitchen"
+  },
+  {
+    "id": "fe5a5ed6ae00be9003f7b25877ae0e4a",
+    "area_id": "kitchen"
+  },
+  {
+    "id": "34354d36c1d16a6541eb4dffd5298f7d",
+    "area_id": "kitchen"
+  },
+  {
+    "id": "699ce45b8d87984480498dc00bd32fc4",
+    "area_id": "kitchen"
+  },
+  {
+    "id": "07491daac8c5cd5c2e01e310713a923a",
+    "area_id": "bedroom"
+  },
+  {
+    "id": "e706198b6fbd0395a26b028bde5c17ac",
+    "area_id": "office"
+  },
+  {
+    "id": "8a217d1912fbae93a36d912a3d490e6f",
+    "area_id": "office"
+  },
+  {
+    "id": "3836f1395486bcdd4a225db4cba469b4",
+    "area_id": "living_room"
+  },
+  {
+    "id": "d421db3e96b93d1761cd137a12371db7",
+    "area_id": "living_room"
+  },
+  {
+    "id": "b0cce5a2d1d10a7d20b3eda19d6ee4e0",
+    "area_id": "living_room"
+  },
+  {
+    "id": "13c37085e8a4b9e798d92cb126dbd814",
+    "area_id": "kitchen"
+  },
+  {
+    "id": "996438045d6b4a647ea217f737718ec8",
+    "area_id": "kitchen"
+  },
+  {
+    "id": "4998c303dd573f5d9b85a822d302db05",
+    "area_id": "bedroom"
+  },
+  {
+    "id": "385bfd092e6874ca92c40b1d860852ae",
+    "area_id": "bedroom"
+  },
+  {
+    "id": "c4f6ccf54fcbdc53f432974e430dfb66",
+    "area_id": "bedroom"
+  },
+  {
+    "id": "2f514044ed50588e8474f55fbf423929",
+    "area_id": "living_room"
+  },
+  {
+    "id": "f4ab6a7707b606ca8bdde81758613694",
+    "area_id": "living_room"
+  },
+  {
+    "id": "c44d53003ab033b4ff841bf0c4aac12e",
+    "area_id": "office"
+  },
+  {
+    "id": "9f97cb63ebb742fea1cdf70b3d46e051",
+    "area_id": "hall"
+  }
+]

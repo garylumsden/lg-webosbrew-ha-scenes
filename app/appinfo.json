@@ -1,0 +1,15 @@
+{
+  "id": "cloud.gate5.scenes.overlay",
+  "version": "0.2.0",
+  "title": "Scenes overlay",
+  "type": "web",
+  "main": "index.html",
+  "icon": "assets/icon-80.png",
+  "largeIcon": "assets/icon-130.png",
+  "iconColor": "#000000",
+  "resolution": "1920x1080",
+  "defaultWindowType": "overlay",
+  "transparent": true,
+  "noSplashOnLaunch": true,
+  "disableBackHistoryAPI": true
+}

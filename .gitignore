@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+out/
+build/
+*.ipk
+
+# Secrets and local config
+.env
+.env.*
+secrets.json
+config.local.json
+
+# Local working notes
+.superpowers/
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
